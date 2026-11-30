@@ -1,4 +1,4 @@
-import{m as i}from"./main.c2F9in3F.js";customElements.define("esa-navbar",class extends HTMLElement{constructor(){super(),this.attachShadow({mode:"open"})}connectedCallback(){this.render(),this.getAttribute("fixed")===null&&document.addEventListener("scroll",a=>{let s=document.documentElement.scrollTop,t=this.shadowRoot.querySelector("#site-header");s>250?t.classList.add("is-gone"):t.classList.remove("is-gone"),s>500?t.classList.add("is-sticky"):t.classList.remove("is-sticky")});const e=document.querySelector("esa-menu");e&&this.shadowRoot.querySelector("#menu-open").addEventListener("click",a=>{e.shadowRoot.querySelector(".c-menu").classList.add("is-open"),document.body.classList.add("is-locked")})}render(){this.css=`
+import{m as a}from"./main.c2F9in3F.js";customElements.define("esa-navbar",class extends HTMLElement{constructor(){super(),this.attachShadow({mode:"open"}),this._menuItems=[]}get menuItems(){return this._menuItems||[]}set menuItems(t){this._menuItems=Array.isArray(t)?t:[],this.shadowRoot&&this.shadowRoot.innerHTML&&this.render()}connectedCallback(){this.render(),this.getAttribute("fixed")===null&&document.addEventListener("scroll",t=>{let e=document.documentElement.scrollTop,s=this.shadowRoot.querySelector("#site-header");e>250?s.classList.add("is-gone"):s.classList.remove("is-gone"),e>500?s.classList.add("is-sticky"):s.classList.remove("is-sticky")}),this.setupMenuOpen()}setupMenuOpen(){const t=document.querySelector("esa-menu"),e=this.shadowRoot.querySelector("#menu-open");t&&e&&e.addEventListener("click",s=>{t.shadowRoot.querySelector(".c-menu").classList.add("is-open"),document.body.classList.add("is-locked")})}render(){var t;this.css=`
             :host {
               --header-transform: translateY(64px);
             }
@@ -40,7 +40,7 @@ import{m as i}from"./main.c2F9in3F.js";customElements.define("esa-navbar",class 
                     <div class="c-header__navigation">
                         <nav class="c-nav">
                             <ul id="primary-menu" class="l-list l-list--inline">
-                                ${this.menuItems.map(e=>`
+                                ${(this.menuItems||[]).map(e=>`
                                     <li class="menu-item menu-item-type-post_type menu-item-object-page ${window.location.href.includes(e.href)?"current-menu-item":""} l-list__item"><a href="${e.href}" aria-current="page" class="c-nav-link">${e.title}</a></li>
                                 `).join("")}
                             </ul>
@@ -69,6 +69,7 @@ import{m as i}from"./main.c2F9in3F.js";customElements.define("esa-navbar",class 
                                         </a>
                                     </li>
                               `:""}
+                                ${(t=this.menuItems)!=null&&t.length||this.getAttribute("enable-login")!==null?`
                                 <li class="l-list__item u-display-md-none">
                                     <button id="menu-open" class="c-icon c-header__hamburger">
                                         <svg class="svg-inline--fa fa-bars fa-w-14" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="bars" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" data-fa-i2svg="">
@@ -77,6 +78,7 @@ import{m as i}from"./main.c2F9in3F.js";customElements.define("esa-navbar",class 
                                         <!-- <i class="fas fa-bars"></i> -->
                                     </button>
                                 </li>
+                              `:""}
                             </ul>
                         </div>
                     </div>
@@ -87,6 +89,6 @@ import{m as i}from"./main.c2F9in3F.js";customElements.define("esa-navbar",class 
             <!-- /.l-container -->
         </section>
     `,this.shadowRoot.innerHTML=`
-      <style>${i}${this.css}</style>
+      <style>${a}${this.css}</style>
       ${this.content}
-      `,setTimeout(()=>{this.shadowRoot.querySelectorAll("a").forEach(e=>e.addEventListener("click",()=>{this.render()}))})}});
+      `,this.setupMenuOpen(),setTimeout(()=>{this.shadowRoot.querySelectorAll("a").forEach(e=>e.addEventListener("click",()=>{this.render()}))})}});
