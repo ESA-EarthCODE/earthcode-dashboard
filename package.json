@@ -10,9 +10,9 @@
   },
   "dependencies": {
     "@eodash/eodash": "https://pkg.pr.new/eodash/eodash/@eodash/eodash@5b778f7",
-    "@eox/pages-theme-esa": "^0.8.4",
+    "@eox/pages-theme-esa": "^0.8.5",
     "@eox/pages-theme-eox": "^1.9.0",
-    "@eox/esa-ui": "^1.19.2",
+    "@eox/esa-ui": "^1.19.3",
     "@eox/storytelling": "^1.14.0",
     "mustache": "^4.2.0",
     "vitepress": "^1.6.3"
