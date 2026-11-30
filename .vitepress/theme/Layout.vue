@@ -16,6 +16,7 @@ onMounted(() => {
     <ClientOnly>
       <esa-navbar
         fixed
+        :brand-href="withBase('/')"
         :brand-logo="withBase(theme.logo)"
         :brand-title="site.title"
         .menuItems="theme.nav.map((n) => ({ title: n.text, href: withBase(n.link) }))"
